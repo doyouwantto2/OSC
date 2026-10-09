@@ -15,6 +15,7 @@ let
       inherit system;
 
       modules = [
+      inputs.sops-nix.nixosModules.sops
         ./../nixos/system/system.nix
         (nixosConfig // shared.lib.mkGraphicsConfig inputs.nixpkgs systemConfigs system)
       ];

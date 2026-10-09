@@ -31,12 +31,6 @@
       inherit system;
     };
 
-    nixosModules = [
-    ];
-
-    homeModules = [
-    ];
-
     nixosConfig = {
       nixpkgs.config.allowUnfree = true;
     };

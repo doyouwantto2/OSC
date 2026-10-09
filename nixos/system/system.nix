@@ -10,7 +10,7 @@
     ./automation/automation.nix
     ./desktop/desktop.nix
     ./personal/personal.nix
-    ./presets/presets.nix
+    ./secrets/secrets.nix
   ];
 
   nixpkgs.hostPlatform = user.system;

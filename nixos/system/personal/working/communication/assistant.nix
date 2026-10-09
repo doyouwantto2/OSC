@@ -7,6 +7,7 @@
 {
   services.ollama = {
     enable = true;
+    package = pkgs.ollama-vulkan;
   };
 
   environment.systemPackages = with pkgs; [

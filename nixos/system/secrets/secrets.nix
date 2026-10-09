@@ -1,4 +1,4 @@
-{ shared }:
+{ ... }:
 
 {
   sops = {
@@ -8,7 +8,7 @@
 
     secrets = {
       gemini_api_key = {
-        owner = shared.currentName;
+        owner = "emiya2467";
         mode = "0400";
       };
     };

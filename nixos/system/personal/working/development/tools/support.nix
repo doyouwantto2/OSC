@@ -10,6 +10,7 @@
     git-lfs
     age
     sops
+    eza
     pstree
     lazygit
     lazydocker

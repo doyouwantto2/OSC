@@ -330,6 +330,7 @@ table.insert(config.keys, {
 	key = ".",
 	action = act.SwitchWorkspaceRelative(1),
 })
-workspace_manager.apply_to_config(config)
+
+-- workspace_manager.apply_to_config(config)
 
 return config

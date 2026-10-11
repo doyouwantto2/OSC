@@ -6,35 +6,11 @@ local act = wezterm.action
 -- Plugins
 -- =========================================================
 
+-- Status bar
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
 
-local workspace_picker = wezterm.plugin.require("https://github.com/isseii10/workspace-picker.wezterm")
-
-workspace_picker.setup({
-	zoxide_path = "zoxide",
-
-	colors = {
-		workspace_prefix = "#a6e3a1",
-		zoxide_prefix = "#89b4fa",
-		current_indicator = "#a6e3a1",
-		text = "#cdd6f4",
-		path = "#9399b2",
-	},
-
-	labels = {
-		workspace = "[WS]",
-		zoxide = "[DIR]",
-		current = "<- current",
-	},
-
-	keybinds = {
-		show_picker = { mods = "LEADER", key = "s" },
-		create_workspace = { mods = "LEADER", key = "S" },
-		rename_workspace = { mods = "LEADER", key = "r" },
-	},
-})
-
+-- Unified workspace manager + session persistence
 local workspace_manager = wezterm.plugin.require("https://github.com/ryanmsnyder/workspace-manager.wezterm")
 
 workspace_manager.session_enabled = true
@@ -46,6 +22,7 @@ workspace_manager.zoxide_path = "zoxide"
 workspace_manager.colors = {
 	prompt_accent = "#8bd5ca",
 	muted = "#939ab7",
+	workspace_name = "#cad3f5",
 	workspace_name_current = "#8bd5ca",
 	workspace_current_marker = "#8bd5ca",
 	entry_name = "#8aadf4",
@@ -168,7 +145,7 @@ config.default_prog = { "fish" }
 
 -- =========================================================
 -- Leader key
--- Alt+W, then release and press the next key
+-- Press Alt+W, release, then press the next key
 -- =========================================================
 
 config.leader = {
@@ -178,7 +155,7 @@ config.leader = {
 }
 
 -- =========================================================
--- Workspace shortcuts
+-- Named workspaces
 -- =========================================================
 
 local workspaces = {
@@ -295,7 +272,7 @@ config.keys = {
 		}),
 	},
 
-	-- Workspace launcher
+	-- Built-in WezTerm workspace launcher
 	{
 		mods = "LEADER",
 		key = "w",
@@ -305,7 +282,7 @@ config.keys = {
 		}),
 	},
 
-	-- Create workspace by name
+	-- Create/switch to a named workspace
 	{
 		mods = "LEADER",
 		key = "n",
@@ -336,7 +313,7 @@ for _, workspace in ipairs(workspaces) do
 	})
 end
 
--- Switch to previous/next workspace
+-- Switch to previous/next workspace by alphabetical order
 table.insert(config.keys, {
 	mods = "LEADER",
 	key = ",",
@@ -350,13 +327,11 @@ table.insert(config.keys, {
 })
 
 -- =========================================================
--- Session management
--- Uses the plugin's default shortcuts.
--- Do not add custom session EmitEvent bindings here.
+-- Workspace Manager
+-- Registers its switcher, actions and session event handlers.
+-- Keep this after config.keys has been defined.
 -- =========================================================
 
 workspace_manager.apply_to_config(config)
-
-workspace_picker.apply_to_config(config)
 
 return config

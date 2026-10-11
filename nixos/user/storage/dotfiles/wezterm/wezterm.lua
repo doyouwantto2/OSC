@@ -341,17 +341,12 @@ table.insert(config.keys, {
 -- Do not add custom session EmitEvent bindings here.
 -- =========================================================
 
+workspace_picker.apply_to_config(config)
+
 sessions.apply_to_config(config, {
 	auto_save_interval_s = 30,
 	git_branch_warn = true,
 	save_state_dir = "default-user-owned",
 })
-
--- =========================================================
--- Workspace picker keybindings
--- Register after defining the existing keybindings.
--- =========================================================
-
-workspace_picker.apply_to_config(config)
 
 return config

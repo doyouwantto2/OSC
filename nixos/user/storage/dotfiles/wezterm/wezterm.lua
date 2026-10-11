@@ -191,8 +191,59 @@ config.keys = {
 	},
 }
 
+table.insert(config.keys, {
+	key = "w",
+	mods = "LEADER",
+	action = act.ShowLauncherArgs({
+		title = "Workspaces",
+		flags = "FUZZY|WORKSPACES",
+	}),
+})
+
+table.insert(config.keys, {
+	key = "n",
+	mods = "LEADER",
+	action = act.PromptInputLine({
+		description = "New workspace name",
+		action = wezterm.action_callback(function(window, pane, line)
+			if line and line ~= "" then
+				window:perform_action(
+					act.SwitchToWorkspace({
+						name = line,
+					}),
+					pane
+				)
+			end
+		end),
+	}),
+})
+
+local workspaces = {
+	{ key = "1", name = "main" },
+	{ key = "2", name = "nixos" },
+	{ key = "3", name = "research" },
+	{ key = "4", name = "homelab" },
+}
+
+for _, workspace in ipairs(workspaces) do
+	table.insert(config.keys, {
+		key = workspace.key,
+		mods = "LEADER",
+		action = act.SwitchToWorkspace({
+			name = workspace.name,
+		}),
+	})
+end
+
 config.enable_tab_bar = true
 
 config.default_prog = { "fish" }
+
+wezterm.on("update-right-status", function(window, pane)
+	window:set_right_status(wezterm.format({
+		{ Foreground = { Color = "#8bd5ca" } },
+		{ Text = " 󰆍 " .. window:active_workspace() .. " " },
+	}))
+end)
 
 return config

@@ -2,8 +2,21 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local act = wezterm.action
 
+-- =========================================================
+-- Plugins
+-- =========================================================
+
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
+
+-- Load the session plugin.
+-- We define our own keybindings below instead of using
+-- sessions.apply_to_config(), avoiding its default shortcuts.
+local sessions = wezterm.plugin.require("https://github.com/abidibo/wezterm-sessions")
+
+-- =========================================================
+-- Appearance
+-- =========================================================
 
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
@@ -16,12 +29,6 @@ config.tab_bar_at_bottom = false
 config.enable_tab_bar = true
 
 config.font_size = 10
-
-config.window_frame = {
-	active_titlebar_bg = "#1e2030",
-	inactive_titlebar_bg = "#24273a",
-	font_size = 11,
-}
 
 local colors = {
 	rosewater = "#f4dbd6",
@@ -90,6 +97,16 @@ config.colors = {
 	split = "#FFFFFF",
 }
 
+config.window_frame = {
+	active_titlebar_bg = colors.mantle,
+	inactive_titlebar_bg = colors.base,
+	font_size = 11,
+}
+
+-- =========================================================
+-- Hyperlinks
+-- =========================================================
+
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
 table.insert(config.hyperlink_rules, {
@@ -102,7 +119,15 @@ table.insert(config.hyperlink_rules, {
 	format = "https://www.github.com/$1/$3",
 })
 
+-- =========================================================
+-- Shell
+-- =========================================================
+
 config.default_prog = { "fish" }
+
+-- =========================================================
+-- Workspace shortcuts
+-- =========================================================
 
 local workspaces = {
 	{ key = "1", name = "main" },
@@ -120,6 +145,7 @@ config.leader = {
 }
 
 config.keys = {
+	-- Split panes
 	{
 		mods = "LEADER",
 		key = "a",
@@ -135,6 +161,7 @@ config.keys = {
 		}),
 	},
 
+	-- Swap panes
 	{
 		mods = "LEADER",
 		key = "Space",
@@ -143,12 +170,14 @@ config.keys = {
 		}),
 	},
 
+	-- New tab
 	{
 		mods = "LEADER",
 		key = "t",
 		action = act.SpawnTab("CurrentPaneDomain"),
 	},
 
+	-- Navigate tabs
 	{
 		mods = "LEADER",
 		key = "[",
@@ -160,6 +189,7 @@ config.keys = {
 		action = act.ActivateTabRelative(1),
 	},
 
+	-- Navigate panes
 	{
 		mods = "LEADER",
 		key = "h",
@@ -181,6 +211,7 @@ config.keys = {
 		action = act.ActivatePaneDirection("Down"),
 	},
 
+	-- Resize panes
 	{
 		key = "LeftArrow",
 		mods = "CTRL",
@@ -214,6 +245,7 @@ config.keys = {
 		}),
 	},
 
+	-- Workspace picker
 	{
 		mods = "LEADER",
 		key = "w",
@@ -223,6 +255,7 @@ config.keys = {
 		}),
 	},
 
+	-- Create a workspace by name
 	{
 		mods = "LEADER",
 		key = "n",
@@ -240,8 +273,73 @@ config.keys = {
 			end),
 		}),
 	},
+
+	-- Save current session
+	{
+		mods = "LEADER",
+		key = "s",
+		action = act({
+			EmitEvent = "save_session",
+		}),
+	},
+
+	-- Browse and load a saved session
+	{
+		mods = "LEADER",
+		key = "L",
+		action = act({
+			EmitEvent = "load_session",
+		}),
+	},
+
+	-- Restore saved state for the current workspace
+	{
+		mods = "LEADER",
+		key = "r",
+		action = act({
+			EmitEvent = "restore_session",
+		}),
+	},
+
+	-- Delete a saved session state
+	{
+		mods = "LEADER",
+		key = "x",
+		action = act({
+			EmitEvent = "delete_session",
+		}),
+	},
+
+	-- Edit a saved session state
+	{
+		mods = "LEADER",
+		key = "e",
+		action = act({
+			EmitEvent = "edit_session",
+		}),
+	},
+
+	-- Toggle automatic session saving
+	{
+		mods = "LEADER",
+		key = "a",
+		action = act({
+			EmitEvent = "toggle_autosave",
+		}),
+	},
+
+	-- Fork current session into a new workspace
+	{
+		mods = "LEADER",
+		key = "f",
+		action = act({
+			EmitEvent = "fork_session",
+		}),
+	},
 }
 
+-- Quick switch to the four commonly used workspace names.
+-- These shortcuts do not create all workspaces in advance.
 for _, workspace in ipairs(workspaces) do
 	table.insert(config.keys, {
 		mods = "LEADER",
@@ -252,6 +350,7 @@ for _, workspace in ipairs(workspaces) do
 	})
 end
 
+-- Switch to previous / next workspace
 table.insert(config.keys, {
 	mods = "LEADER",
 	key = ",",
@@ -263,5 +362,17 @@ table.insert(config.keys, {
 	key = ".",
 	action = act.SwitchWorkspaceRelative(1),
 })
+
+-- =========================================================
+-- Session plugin configuration
+-- =========================================================
+
+-- The plugin's documented default options are:
+-- auto_save_interval_s = 30
+-- git_branch_warn = true
+-- save_state_dir = "default-user-owned"
+--
+-- Since we use custom EmitEvent bindings, do not call
+-- sessions.apply_to_config() here.
 
 return config

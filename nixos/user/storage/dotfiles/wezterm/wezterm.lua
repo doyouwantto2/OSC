@@ -1,5 +1,5 @@
 local wezterm = require("wezterm")
-local config = {}
+local config = wezterm.config_builder()
 local act = wezterm.action
 
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
@@ -13,17 +13,15 @@ config.enable_wayland = true
 config.use_fancy_tab_bar = true
 config.hide_tab_bar_if_only_one_tab = false
 config.tab_bar_at_bottom = false
+config.enable_tab_bar = true
 
-config.hyperlink_rules = wezterm.default_hyperlink_rules()
+config.font_size = 10
 
-table.insert(config.hyperlink_rules, {
-	regex = [[\b[tt](\d+)\b]],
-	format = "https://example.com/tasks/?t=$1",
-})
-table.insert(config.hyperlink_rules, {
-	regex = [[["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
-	format = "https://www.github.com/$1/$3",
-})
+config.window_frame = {
+	active_titlebar_bg = "#1e2030",
+	inactive_titlebar_bg = "#24273a",
+	font_size = 11,
+}
 
 local colors = {
 	rosewater = "#f4dbd6",
@@ -92,28 +90,49 @@ config.colors = {
 	split = "#FFFFFF",
 }
 
-config.window_frame = {
-	active_titlebar_bg = colors.mantle,
-	inactive_titlebar_bg = colors.base,
-	font_size = 11,
+config.hyperlink_rules = wezterm.default_hyperlink_rules()
+
+table.insert(config.hyperlink_rules, {
+	regex = [[\b[tt]\(\d+\)\b]],
+	format = "https://example.com/tasks/?t=$1",
+})
+
+table.insert(config.hyperlink_rules, {
+	regex = [[["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
+	format = "https://www.github.com/$1/$3",
+})
+
+config.default_prog = { "fish" }
+
+local workspaces = {
+	{ key = "1", name = "main" },
+	{ key = "2", name = "nixos" },
+	{ key = "3", name = "research" },
+	{ key = "4", name = "homelab" },
 }
 
-config.font_size = 10
+local resize_gap = 3
 
-local resizeGap = 3
+config.leader = {
+	key = "w",
+	mods = "ALT",
+	timeout_milliseconds = 1000,
+}
 
-config.leader = { key = "w", mods = "SUPER", timeout_milliseconds = 1000 }
 config.keys = {
 	{
 		mods = "LEADER",
 		key = "a",
-		action = act.SplitVertical({ domain = "CurrentPaneDomain" }),
+		action = act.SplitVertical({
+			domain = "CurrentPaneDomain",
+		}),
 	},
-
 	{
 		mods = "LEADER",
 		key = "d",
-		action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+		action = act.SplitHorizontal({
+			domain = "CurrentPaneDomain",
+		}),
 	},
 
 	{
@@ -131,117 +150,123 @@ config.keys = {
 	},
 
 	{
-		key = "[",
 		mods = "LEADER",
+		key = "[",
 		action = act.ActivateTabRelative(-1),
 	},
-
 	{
-		key = "]",
 		mods = "LEADER",
+		key = "]",
 		action = act.ActivateTabRelative(1),
 	},
 
 	{
-		key = "h",
 		mods = "LEADER",
+		key = "h",
 		action = act.ActivatePaneDirection("Left"),
 	},
-
 	{
-		key = "l",
 		mods = "LEADER",
+		key = "l",
 		action = act.ActivatePaneDirection("Right"),
 	},
-
 	{
-		key = "k",
 		mods = "LEADER",
+		key = "k",
 		action = act.ActivatePaneDirection("Up"),
 	},
-
 	{
-		key = "j",
 		mods = "LEADER",
+		key = "j",
 		action = act.ActivatePaneDirection("Down"),
 	},
 
 	{
 		key = "LeftArrow",
 		mods = "CTRL",
-		action = act.AdjustPaneSize({ "Left", resizeGap }),
+		action = act.AdjustPaneSize({
+			"Left",
+			resize_gap,
+		}),
 	},
-
 	{
 		key = "DownArrow",
 		mods = "CTRL",
-		action = act.AdjustPaneSize({ "Down", resizeGap }),
+		action = act.AdjustPaneSize({
+			"Down",
+			resize_gap,
+		}),
 	},
-
 	{
 		key = "UpArrow",
 		mods = "CTRL",
-		action = act.AdjustPaneSize({ "Up", resizeGap }),
+		action = act.AdjustPaneSize({
+			"Up",
+			resize_gap,
+		}),
 	},
-
 	{
 		key = "RightArrow",
 		mods = "CTRL",
-		action = act.AdjustPaneSize({ "Right", resizeGap }),
+		action = act.AdjustPaneSize({
+			"Right",
+			resize_gap,
+		}),
 	},
-}
 
-table.insert(config.keys, {
-	key = "w",
-	mods = "LEADER",
-	action = act.ShowLauncherArgs({
-		title = "Workspaces",
-		flags = "FUZZY|WORKSPACES",
-	}),
-})
+	{
+		mods = "LEADER",
+		key = "w",
+		action = act.ShowLauncherArgs({
+			title = "Workspaces",
+			flags = "FUZZY|WORKSPACES",
+		}),
+	},
 
-table.insert(config.keys, {
-	key = "n",
-	mods = "LEADER",
-	action = act.PromptInputLine({
-		description = "New workspace name",
-		action = wezterm.action_callback(function(window, pane, line)
-			if line and line ~= "" then
-				window:perform_action(
-					act.SwitchToWorkspace({
-						name = line,
-					}),
-					pane
-				)
-			end
-		end),
-	}),
-})
-
-local workspaces = {
-	{ key = "1", name = "main" },
-	{ key = "2", name = "nixos" },
-	{ key = "3", name = "research" },
-	{ key = "4", name = "homelab" },
+	{
+		mods = "LEADER",
+		key = "n",
+		action = act.PromptInputLine({
+			description = "New workspace name",
+			action = wezterm.action_callback(function(window, pane, line)
+				if line and line:match("%S") then
+					window:perform_action(
+						act.SwitchToWorkspace({
+							name = line,
+						}),
+						pane
+					)
+				end
+			end),
+		}),
+	},
 }
 
 for _, workspace in ipairs(workspaces) do
 	table.insert(config.keys, {
-		key = workspace.key,
 		mods = "LEADER",
+		key = workspace.key,
 		action = act.SwitchToWorkspace({
 			name = workspace.name,
 		}),
 	})
 end
 
-config.enable_tab_bar = true
+table.insert(config.keys, {
+	mods = "LEADER",
+	key = ",",
+	action = act.SwitchWorkspaceRelative(-1),
+})
 
-config.default_prog = { "fish" }
+table.insert(config.keys, {
+	mods = "LEADER",
+	key = ".",
+	action = act.SwitchWorkspaceRelative(1),
+})
 
 wezterm.on("update-right-status", function(window, pane)
 	window:set_right_status(wezterm.format({
-		{ Foreground = { Color = "#8bd5ca" } },
+		{ Foreground = { Color = colors.teal } },
 		{ Text = " 󰆍 " .. window:active_workspace() .. " " },
 	}))
 end)

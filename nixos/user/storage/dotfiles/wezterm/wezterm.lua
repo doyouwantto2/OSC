@@ -264,11 +264,4 @@ table.insert(config.keys, {
 	action = act.SwitchWorkspaceRelative(1),
 })
 
-wezterm.on("update-right-status", function(window, pane)
-	window:set_right_status(wezterm.format({
-		{ Foreground = { Color = colors.teal } },
-		{ Text = " 󰆍 " .. window:active_workspace() .. " " },
-	}))
-end)
-
 return config

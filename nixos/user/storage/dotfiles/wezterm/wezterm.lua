@@ -35,7 +35,21 @@ workspace_picker.setup({
 	},
 })
 
-local sessions = wezterm.plugin.require("https://github.com/abidibo/wezterm-sessions")
+local workspace_manager = wezterm.plugin.require("https://github.com/ryanmsnyder/workspace-manager.wezterm")
+
+workspace_manager.session_enabled = true
+workspace_manager.session_restore_on_startup = true
+workspace_manager.session_periodic_save_interval = 600
+workspace_manager.session_max_scrollback_lines = 3500
+workspace_manager.zoxide_path = "zoxide"
+
+workspace_manager.colors = {
+	prompt_accent = "#8bd5ca",
+	muted = "#939ab7",
+	workspace_name_current = "#8bd5ca",
+	workspace_current_marker = "#8bd5ca",
+	entry_name = "#8aadf4",
+}
 
 -- =========================================================
 -- General appearance
@@ -341,12 +355,8 @@ table.insert(config.keys, {
 -- Do not add custom session EmitEvent bindings here.
 -- =========================================================
 
-workspace_picker.apply_to_config(config)
+workspace_manager.apply_to_config(config)
 
-sessions.apply_to_config(config, {
-	auto_save_interval_s = 30,
-	git_branch_warn = true,
-	save_state_dir = "default-user-owned",
-})
+workspace_picker.apply_to_config(config)
 
 return config

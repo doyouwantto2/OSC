@@ -31,6 +31,12 @@ workspace_picker.setup({
 	},
 })
 
+local resurrect = wezterm.plugin.require("https://github.com/MLFlexer/resurrect.wezterm")
+
+resurrect.state_manager.periodic_save({
+	interval_seconds = 60,
+})
+
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
 config.warn_about_missing_glyphs = false
@@ -322,6 +328,16 @@ config.keys = {
 			EmitEvent = "fork_session",
 		}),
 	},
+
+	{
+		key = "S",
+		mods = "ALT|SHIFT",
+		action = wezterm.action_callback(function(window, pane)
+			local state = resurrect.workspace_state.get_workspace_state()
+			resurrect.state_manager.save_state(state)
+			window:toast_notification("WezTerm", "Session saved", nil, 2000)
+		end),
+	},
 }
 
 for _, workspace in ipairs(workspaces) do
@@ -347,5 +363,7 @@ table.insert(config.keys, {
 })
 
 workspace_picker.apply_to_config(config)
+
+wezterm.on("gui-startup", resurrect.state_manager.resurrect_on_gui_startup)
 
 return config

@@ -2,15 +2,9 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local act = wezterm.action
 
--- =========================================================
--- Plugins
--- =========================================================
-
--- Status bar
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
 
--- Unified workspace manager + session persistence
 local workspace_manager = wezterm.plugin.require("https://github.com/ryanmsnyder/workspace-manager.wezterm")
 
 workspace_manager.session_enabled = true
@@ -28,10 +22,6 @@ workspace_manager.colors = {
 	entry_name = "#8aadf4",
 }
 
--- =========================================================
--- General appearance
--- =========================================================
-
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
 config.warn_about_missing_glyphs = false
@@ -43,10 +33,6 @@ config.tab_bar_at_bottom = false
 config.enable_tab_bar = true
 
 config.font_size = 10
-
--- =========================================================
--- Colors
--- =========================================================
 
 local colors = {
 	rosewater = "#f4dbd6",
@@ -80,7 +66,6 @@ local colors = {
 config.colors = {
 	tab_bar = {
 		background = colors.mantle,
-
 		active_tab = {
 			bg_color = colors.surface0,
 			fg_color = colors.text,
@@ -89,29 +74,24 @@ config.colors = {
 			italic = false,
 			strikethrough = false,
 		},
-
 		inactive_tab = {
 			bg_color = colors.base,
 			fg_color = colors.subtext0,
 		},
-
 		inactive_tab_hover = {
 			bg_color = colors.surface1,
 			fg_color = colors.text,
 			italic = true,
 		},
-
 		new_tab = {
 			bg_color = colors.mantle,
 			fg_color = colors.subtext1,
 		},
-
 		new_tab_hover = {
 			bg_color = colors.surface1,
 			fg_color = colors.text,
 		},
 	},
-
 	split = "#FFFFFF",
 }
 
@@ -120,10 +100,6 @@ config.window_frame = {
 	inactive_titlebar_bg = colors.base,
 	font_size = 11,
 }
-
--- =========================================================
--- Hyperlinks
--- =========================================================
 
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
@@ -137,16 +113,7 @@ table.insert(config.hyperlink_rules, {
 	format = "https://www.github.com/$1/$3",
 })
 
--- =========================================================
--- Shell
--- =========================================================
-
 config.default_prog = { "fish" }
-
--- =========================================================
--- Leader key
--- Press Alt+W, release, then press the next key
--- =========================================================
 
 config.leader = {
 	key = "w",
@@ -154,25 +121,9 @@ config.leader = {
 	timeout_milliseconds = 1000,
 }
 
--- =========================================================
--- Named workspaces
--- =========================================================
-
-local workspaces = {
-	{ key = "1", name = "main" },
-	{ key = "2", name = "nixos" },
-	{ key = "3", name = "research" },
-	{ key = "4", name = "homelab" },
-}
-
--- =========================================================
--- Pane and tab shortcuts
--- =========================================================
-
 local resize_gap = 3
 
 config.keys = {
-	-- Split panes
 	{
 		mods = "LEADER",
 		key = "a",
@@ -187,8 +138,6 @@ config.keys = {
 			domain = "CurrentPaneDomain",
 		}),
 	},
-
-	-- Swap panes
 	{
 		mods = "LEADER",
 		key = "Space",
@@ -196,15 +145,11 @@ config.keys = {
 			mode = "SwapWithActive",
 		}),
 	},
-
-	-- New tab
 	{
 		mods = "LEADER",
 		key = "t",
 		action = act.SpawnTab("CurrentPaneDomain"),
 	},
-
-	-- Switch tabs
 	{
 		mods = "LEADER",
 		key = "[",
@@ -215,8 +160,6 @@ config.keys = {
 		key = "]",
 		action = act.ActivateTabRelative(1),
 	},
-
-	-- Navigate panes
 	{
 		mods = "LEADER",
 		key = "h",
@@ -237,8 +180,6 @@ config.keys = {
 		key = "j",
 		action = act.ActivatePaneDirection("Down"),
 	},
-
-	-- Resize panes
 	{
 		key = "LeftArrow",
 		mods = "CTRL",
@@ -271,8 +212,6 @@ config.keys = {
 			resize_gap,
 		}),
 	},
-
-	-- Built-in WezTerm workspace launcher
 	{
 		mods = "LEADER",
 		key = "w",
@@ -281,8 +220,6 @@ config.keys = {
 			flags = "FUZZY|WORKSPACES",
 		}),
 	},
-
-	-- Create/switch to a named workspace
 	{
 		mods = "LEADER",
 		key = "n",
@@ -300,37 +237,17 @@ config.keys = {
 			end),
 		}),
 	},
-}
-
--- Quick switch to named workspaces
-for _, workspace in ipairs(workspaces) do
-	table.insert(config.keys, {
+	{
 		mods = "LEADER",
-		key = workspace.key,
-		action = act.SwitchToWorkspace({
-			name = workspace.name,
-		}),
-	})
-end
-
--- Switch to previous/next workspace by alphabetical order
-table.insert(config.keys, {
-	mods = "LEADER",
-	key = ",",
-	action = act.SwitchWorkspaceRelative(-1),
-})
-
-table.insert(config.keys, {
-	mods = "LEADER",
-	key = ".",
-	action = act.SwitchWorkspaceRelative(1),
-})
-
--- =========================================================
--- Workspace Manager
--- Registers its switcher, actions and session event handlers.
--- Keep this after config.keys has been defined.
--- =========================================================
+		key = ",",
+		action = act.SwitchWorkspaceRelative(-1),
+	},
+	{
+		mods = "LEADER",
+		key = ".",
+		action = act.SwitchWorkspaceRelative(1),
+	},
+}
 
 workspace_manager.apply_to_config(config)
 

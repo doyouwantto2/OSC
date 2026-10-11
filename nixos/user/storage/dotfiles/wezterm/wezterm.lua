@@ -5,16 +5,31 @@ local act = wezterm.action
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
 
-local workspace_manager = wezterm.plugin.require("https://github.com/ryanmsnyder/workspace-manager.wezterm")
+local workspace_picker = wezterm.plugin.require("https://github.com/isseii10/workspace-picker.wezterm")
 
-workspace_manager.session_enabled = true
-workspace_manager.session_restore_on_startup = true
+workspace_picker.setup({
+	zoxide_path = "zoxide",
 
-workspace_manager.session_periodic_save_interval = 300
+	colors = {
+		workspace_prefix = "#a6e3a1",
+		zoxide_prefix = "#89b4fa",
+		current_indicator = "#a6e3a1",
+		text = "#cdd6f4",
+		path = "#9399b2",
+	},
 
-workspace_manager.workspace_switcher_sort = "recency"
+	labels = {
+		workspace = "[WS]",
+		zoxide = "[DIR]",
+		current = "<- current",
+	},
 
-workspace_manager.workspace_count_format = "compact"
+	keybinds = {
+		show_picker = { mods = "LEADER", key = "s" },
+		create_workspace = { mods = "LEADER", key = "S" },
+		rename_workspace = { mods = "LEADER", key = "r" },
+	},
+})
 
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
@@ -331,6 +346,6 @@ table.insert(config.keys, {
 	action = act.SwitchWorkspaceRelative(1),
 })
 
--- workspace_manager.apply_to_config(config)
+workspace_picker.apply_to_config(config)
 
 return config

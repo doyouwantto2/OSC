@@ -2,6 +2,10 @@ local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local act = wezterm.action
 
+-- =========================================================
+-- Plugins
+-- =========================================================
+
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
 
@@ -31,11 +35,11 @@ workspace_picker.setup({
 	},
 })
 
-local resurrect = wezterm.plugin.require("https://github.com/MLFlexer/resurrect.wezterm")
+local sessions = wezterm.plugin.require("https://github.com/abidibo/wezterm-sessions")
 
-resurrect.state_manager.periodic_save({
-	interval_seconds = 60,
-})
+-- =========================================================
+-- General appearance
+-- =========================================================
 
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
@@ -48,6 +52,10 @@ config.tab_bar_at_bottom = false
 config.enable_tab_bar = true
 
 config.font_size = 10
+
+-- =========================================================
+-- Colors
+-- =========================================================
 
 local colors = {
 	rosewater = "#f4dbd6",
@@ -122,6 +130,10 @@ config.window_frame = {
 	font_size = 11,
 }
 
+-- =========================================================
+-- Hyperlinks
+-- =========================================================
+
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
 table.insert(config.hyperlink_rules, {
@@ -130,11 +142,30 @@ table.insert(config.hyperlink_rules, {
 })
 
 table.insert(config.hyperlink_rules, {
-	regex = [[["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
+	regex = [["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
 	format = "https://www.github.com/$1/$3",
 })
 
+-- =========================================================
+-- Shell
+-- =========================================================
+
 config.default_prog = { "fish" }
+
+-- =========================================================
+-- Leader key
+-- Alt+W, then release and press the next key
+-- =========================================================
+
+config.leader = {
+	key = "w",
+	mods = "ALT",
+	timeout_milliseconds = 1000,
+}
+
+-- =========================================================
+-- Workspace shortcuts
+-- =========================================================
 
 local workspaces = {
 	{ key = "1", name = "main" },
@@ -143,15 +174,14 @@ local workspaces = {
 	{ key = "4", name = "homelab" },
 }
 
+-- =========================================================
+-- Pane and tab shortcuts
+-- =========================================================
+
 local resize_gap = 3
 
-config.leader = {
-	key = "w",
-	mods = "ALT",
-	timeout_milliseconds = 1000,
-}
-
 config.keys = {
+	-- Split panes
 	{
 		mods = "LEADER",
 		key = "a",
@@ -167,6 +197,7 @@ config.keys = {
 		}),
 	},
 
+	-- Swap panes
 	{
 		mods = "LEADER",
 		key = "Space",
@@ -175,12 +206,14 @@ config.keys = {
 		}),
 	},
 
+	-- New tab
 	{
 		mods = "LEADER",
 		key = "t",
 		action = act.SpawnTab("CurrentPaneDomain"),
 	},
 
+	-- Switch tabs
 	{
 		mods = "LEADER",
 		key = "[",
@@ -192,6 +225,7 @@ config.keys = {
 		action = act.ActivateTabRelative(1),
 	},
 
+	-- Navigate panes
 	{
 		mods = "LEADER",
 		key = "h",
@@ -213,6 +247,7 @@ config.keys = {
 		action = act.ActivatePaneDirection("Down"),
 	},
 
+	-- Resize panes
 	{
 		key = "LeftArrow",
 		mods = "CTRL",
@@ -246,6 +281,7 @@ config.keys = {
 		}),
 	},
 
+	-- Workspace launcher
 	{
 		mods = "LEADER",
 		key = "w",
@@ -255,6 +291,7 @@ config.keys = {
 		}),
 	},
 
+	-- Create workspace by name
 	{
 		mods = "LEADER",
 		key = "n",
@@ -272,74 +309,9 @@ config.keys = {
 			end),
 		}),
 	},
-
-	{
-		mods = "LEADER",
-		key = "s",
-		action = act({
-			EmitEvent = "save_session",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "L",
-		action = act({
-			EmitEvent = "load_session",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "r",
-		action = act({
-			EmitEvent = "restore_session",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "x",
-		action = act({
-			EmitEvent = "delete_session",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "e",
-		action = act({
-			EmitEvent = "edit_session",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "a",
-		action = act({
-			EmitEvent = "toggle_autosave",
-		}),
-	},
-
-	{
-		mods = "LEADER",
-		key = "f",
-		action = act({
-			EmitEvent = "fork_session",
-		}),
-	},
-
-	{
-		key = "S",
-		mods = "ALT|SHIFT",
-		action = wezterm.action_callback(function(window, pane)
-			local state = resurrect.workspace_state.get_workspace_state()
-			resurrect.state_manager.save_state(state)
-			window:toast_notification("WezTerm", "Session saved", nil, 2000)
-		end),
-	},
 }
 
+-- Quick switch to named workspaces
 for _, workspace in ipairs(workspaces) do
 	table.insert(config.keys, {
 		mods = "LEADER",
@@ -350,6 +322,7 @@ for _, workspace in ipairs(workspaces) do
 	})
 end
 
+-- Switch to previous/next workspace
 table.insert(config.keys, {
 	mods = "LEADER",
 	key = ",",
@@ -362,8 +335,23 @@ table.insert(config.keys, {
 	action = act.SwitchWorkspaceRelative(1),
 })
 
-workspace_picker.apply_to_config(config)
+-- =========================================================
+-- Session management
+-- Uses the plugin's default shortcuts.
+-- Do not add custom session EmitEvent bindings here.
+-- =========================================================
 
-wezterm.on("gui-startup", resurrect.state_manager.resurrect_on_gui_startup)
+sessions.apply_to_config(config, {
+	auto_save_interval_s = 30,
+	git_branch_warn = true,
+	save_state_dir = "default-user-owned",
+})
+
+-- =========================================================
+-- Workspace picker keybindings
+-- Register after defining the existing keybindings.
+-- =========================================================
+
+workspace_picker.apply_to_config(config)
 
 return config

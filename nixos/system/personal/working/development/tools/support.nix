@@ -8,9 +8,8 @@
   environment.systemPackages = with pkgs; [
     git
     git-lfs
-    age
-    sops
     eza
+    hurl
     pstree
     lazygit
     lazydocker

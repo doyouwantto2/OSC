@@ -102,7 +102,7 @@ config.font_size = 10
 
 local resizeGap = 3
 
-config.leader = { key = "w", mods = "ALT", timeout_milliseconds = 1000 }
+config.leader = { key = "w", mods = "CTRL", timeout_milliseconds = 1000 }
 config.keys = {
 	{
 		mods = "LEADER",

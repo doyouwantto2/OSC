@@ -498,7 +498,6 @@ return {
         "ccls",
         "astro",
         "vtsls",
-        "vue_ls",
         "nixd",
         "dockerls",
         "yamlls",

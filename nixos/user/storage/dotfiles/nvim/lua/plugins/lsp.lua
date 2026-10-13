@@ -165,7 +165,20 @@ return {
       vim.lsp.config(
         "vue_ls",
         base_config({
-          cmd = start_server("vue-language-server"),
+          cmd = function(dispatchers, config)
+            local tsdk = project_path(config.root_dir, "node_modules", "typescript", "lib")
+
+            local cmd = {
+              project_bin(config.root_dir, "vue-language-server"),
+              "--stdio",
+            }
+
+            if tsdk then
+              table.insert(cmd, "--tsdk=" .. tsdk)
+            end
+
+            return vim.lsp.rpc.start(cmd, dispatchers)
+          end,
           filetypes = { "vue" },
           root_markers = {
             "package.json",

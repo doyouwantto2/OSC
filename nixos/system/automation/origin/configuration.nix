@@ -65,7 +65,7 @@
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = pkgs.stdenv.isx86_64;
+    alsa.support32Bit = stdenv.hostPlatform.isx86_64;
     pulse.enable = true;
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;

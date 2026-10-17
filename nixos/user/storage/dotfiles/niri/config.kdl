@@ -223,6 +223,7 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+    open-fullscreen true
 }
 window-rule {
     match app-id=r#"^org\.gnome\."#

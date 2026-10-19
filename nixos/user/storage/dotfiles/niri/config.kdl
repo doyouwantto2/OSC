@@ -167,7 +167,6 @@ environment {
   TERMINAL "ghostty"
 }
 spawn-at-startup "dms" "run"
-spawn-at-startup "thunderbird"
 spawn-at-startup "wezterm" "start"
 hotkey-overlay {
     skip-at-startup

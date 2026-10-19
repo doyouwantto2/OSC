@@ -96,7 +96,9 @@ return {
         sections = {
           {
             section = "terminal",
-            cmd = "chafa ../../../../wallpapers/Shigatsu.jpg --format symbols --symbols vhalf --size 60x17 --stretch",
+            cmd = "chafa "
+              .. vim.fn.shellescape(vim.fn.expand("~/wallpapers/Shigatsu.jpg"))
+              .. " --format symbols --symbols vhalf --size 60x17 --stretch",
             height = 17,
             padding = 1,
           },

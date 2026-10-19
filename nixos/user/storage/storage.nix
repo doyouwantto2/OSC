@@ -7,10 +7,6 @@
 
 {
   home.file = {
-    "${config.xdg.configHome}/wallpapers" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./wallpapers;
-    };
-
     "${config.xdg.configHome}/nvim" = lib.mkForce {
       source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/nvim;
     };

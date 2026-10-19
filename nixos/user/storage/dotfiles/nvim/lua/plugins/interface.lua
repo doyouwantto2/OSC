@@ -96,7 +96,7 @@ return {
         sections = {
           {
             section = "terminal",
-            cmd = "../../../../wallpapers/Shigatsu.jpg --format symbols --symbols vhalf --size 60x17 --stretch",
+            cmd = "chafa ../../../../wallpapers/Shigatsu.jpg --format symbols --symbols vhalf --size 60x17 --stretch",
             height = 17,
             padding = 1,
           },

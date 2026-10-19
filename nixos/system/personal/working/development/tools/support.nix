@@ -7,6 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     git
+    chafa
     git-lfs
     eza
     hurl

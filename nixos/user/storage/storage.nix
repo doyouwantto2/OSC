@@ -7,6 +7,10 @@
 
 {
   home.file = {
+    "${config.xdg.configHome}/wallpapers" = lib.mkForce {
+      source = config.lib.file.mkOutOfStoreSymlink ./wallpapers;
+    };
+
     "${config.xdg.configHome}/nvim" = lib.mkForce {
       source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/nvim;
     };
@@ -47,10 +51,9 @@
       source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/zathura;
     };
 
-        "${config.xdg.configHome}/niri" = lib.mkForce {
+    "${config.xdg.configHome}/niri" = lib.mkForce {
       source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/niri;
     };
-
 
     ".face" = lib.mkForce {
       source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.face;

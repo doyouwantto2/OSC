@@ -107,9 +107,9 @@ return {
           {
             section = "terminal",
             cmd = "chafa "
-              .. vim.fn.shellescape(vim.fn.expand("~/.config/wallpapers/SkyScrapper.png"))
-              .. " --format symbols --symbols vhalf --stretch",
-            height = 30,
+              .. vim.fn.shellescape(vim.fn.expand("~/.config/wallpapers/Shigatsu.jpg"))
+              .. " --format symbols --symbols vhalf --size 40x20 --stretch; sleep .1",
+            height = 22,
             padding = 1,
           },
           {

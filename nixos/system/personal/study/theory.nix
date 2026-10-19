@@ -7,7 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     zathura
-    geek-life
+    taskwarrior3
     anki
   ];
 }

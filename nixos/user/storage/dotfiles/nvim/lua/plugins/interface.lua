@@ -66,12 +66,13 @@ return {
     },
 
     init = function()
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "SnacksDashboard",
+      vim.api.nvim_create_autocmd("VimEnter", {
         callback = function()
-          vim.schedule(function()
-            Snacks.explorer()
-          end)
+          if vim.fn.argc() == 0 then
+            vim.schedule(function()
+              vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Space>e", true, false, true), "m", false)
+            end)
+          end
         end,
       })
     end,

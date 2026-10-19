@@ -48,6 +48,16 @@ return {
         width = 60,
         pane_gap = 4,
         preset = {
+          header = {
+            [[
+███████╗███╗   ███╗██╗██╗   ██╗ █████╗ ██████╗ ██╗  ██╗ ██████╗███████╗
+██╔════╝████╗ ████║██║╚██╗ ██╔╝██╔══██╗╚════██╗██║  ██║██╔════╝╚════██║
+█████╗  ██╔████╔██║██║ ╚████╔╝ ███████║ █████╔╝███████║███████╗    ██╔╝
+██╔══╝  ██║╚██╔╝██║██║  ╚██╔╝  ██╔══██║██╔═══╝ ╚════██║██╔═══██╗  ██╔╝ 
+███████╗██║ ╚═╝ ██║██║   ██║   ██║  ██║███████╗     ██║╚██████╔╝  ██║  
+╚══════╝╚═╝     ╚═╝╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝     ╚═╝ ╚═════╝   ╚═╝  
+            ]],
+          },
           keys = {
             {
               icon = " ",
@@ -96,8 +106,10 @@ return {
         sections = {
           {
             section = "terminal",
-            cmd = "chafa ~/.config/wallpapers/Shigatsu.jpg --format symbols --symbols vhalf --size 60x17 --stretch",
-            height = 17,
+            cmd = "chafa "
+              .. vim.fn.shellescape(vim.fn.expand("~/.config/wallpapers/SkyScrapper.png"))
+              .. " --format symbols --symbols vhalf --stretch",
+            height = 30,
             padding = 1,
           },
           {

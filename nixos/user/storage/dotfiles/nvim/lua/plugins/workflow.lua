@@ -297,22 +297,6 @@ return {
   },
 
   {
-    "dpezto/obsidian-query.nvim",
-    ft = "markdown",
-    opts = {
-      picker = { style = "rich" }, -- show task text and query columns
-    },
-  },
-  {
-    "MeanderingProgrammer/render-markdown.nvim",
-    opts = function(_, opts)
-      opts.custom_handlers = opts.custom_handlers or {}
-      opts.custom_handlers.markdown = require("obsidian-query").handler
-      opts.custom_handlers.markdown_inline = require("obsidian-query.inline").handler
-    end,
-  },
-
-  {
     "obsidian-nvim/obsidian.nvim",
     lazy = true,
     ft = "markdown",

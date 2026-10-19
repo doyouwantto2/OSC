@@ -41,28 +41,83 @@ return {
   },
 
   {
+    "folke/snacks.nvim",
+    opts = {
+      dashboard = {
+        enabled = true,
+        width = 60,
+        preset = {
+          header = [[
+ ███╗   ██╗██╗██╗  ██╗
+ ████╗  ██║██║╚██╗██╔╝
+ ██╔██╗ ██║██║ ╚███╔╝
+ ██║╚██╗██║██║ ██╔██╗
+ ██║ ╚████║██║██╔╝ ██╗
+ ╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝
+          ]],
+          keys = {
+            {
+              icon = " ",
+              key = "f",
+              desc = "Find File",
+              action = ":lua Snacks.dashboard.pick('files')",
+            },
+            {
+              icon = "󰱼 ",
+              key = "g",
+              desc = "Find Text",
+              action = ":lua Snacks.dashboard.pick('live_grep')",
+            },
+            {
+              icon = " ",
+              key = "r",
+              desc = "Recent Files",
+              action = ":lua Snacks.dashboard.pick('oldfiles')",
+            },
+            {
+              icon = " ",
+              key = "n",
+              desc = "New File",
+              action = ":ene | startinsert",
+            },
+            {
+              icon = " ",
+              key = "c",
+              desc = "Config",
+              action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+            },
+            {
+              icon = "󰒲 ",
+              key = "l",
+              desc = "Lazy",
+              action = ":Lazy",
+            },
+            {
+              icon = " ",
+              key = "q",
+              desc = "Quit",
+              action = ":qa",
+            },
+          },
+        },
+        sections = {
+          { section = "header", padding = 2 },
+          { section = "keys", gap = 1, padding = 1 },
+          { section = "startup", padding = 1 },
+        },
+      },
+    },
+  },
+
+  {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    -- The second, empty lualine entry was merged into this one.
     opts = function(_, opts)
-      -- This ensures that the original lualine configuration is modified,
-      -- rather than being completely overwritten by an empty table.
       table.insert(opts.sections.lualine_x, {
         function()
           return "😄"
         end,
       })
     end,
-  },
-
-  {
-    "nvimdev/dashboard-nvim",
-    event = "VimEnter",
-    config = function()
-      require("dashboard").setup({
-        -- config
-      })
-    end,
-    dependencies = { { "nvim-tree/nvim-web-devicons" } },
   },
 }

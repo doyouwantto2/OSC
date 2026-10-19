@@ -64,6 +64,17 @@ return {
         },
       },
     },
+
+    init = function()
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "SnacksDashboard",
+        callback = function()
+          vim.schedule(function()
+            Snacks.explorer()
+          end)
+        end,
+      })
+    end,
   },
 
   {

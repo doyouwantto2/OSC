@@ -3,7 +3,7 @@
 {
   environment.systemPackages = with pkgs; [
     amberol
-    synthesia
+    musescore
     reco
   ];
 }

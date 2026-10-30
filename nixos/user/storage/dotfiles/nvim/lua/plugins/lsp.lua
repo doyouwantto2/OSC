@@ -196,7 +196,7 @@ return {
             ".git",
           },
 
-          single_file_support = true,
+          single_file_support = false,
 
           settings = {
             typstExtraArgs = { "main.typ" },

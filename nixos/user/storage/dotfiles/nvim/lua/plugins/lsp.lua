@@ -189,9 +189,17 @@ return {
         base({
           cmd = { "tinymist" },
           filetypes = { "typst" },
-          root_markers = { "typst.toml", ".git" },
-          single_file_support = true,
+
+          root_markers = {
+            "main.typ",
+            "typst.toml",
+            ".git",
+          },
+
+          single_file_support = false,
+
           settings = {
+            typstExtraArgs = { "main.typ" },
             formatterMode = "typstyle",
             exportPdf = "onType",
             semanticTokens = "disable",

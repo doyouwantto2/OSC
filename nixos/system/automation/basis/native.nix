@@ -47,6 +47,7 @@
         noto-fonts
         noto-fonts-cjk-sans
         noto-fonts-color-emoji
+        liberation_ttf
       ]
       ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 

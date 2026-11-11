@@ -2,8 +2,10 @@ vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",
   once = true,
   callback = function()
+    vim.notify("VeryLazy triggered!")
     vim.schedule(function()
-      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<leader>fe", true, false, true), "m", false)
+      vim.notify("Opening explorer...")
+      Snacks.explorer()
     end)
   end,
 })

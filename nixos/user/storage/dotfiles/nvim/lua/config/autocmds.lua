@@ -3,9 +3,7 @@ vim.api.nvim_create_autocmd("User", {
   once = true,
   callback = function()
     vim.schedule(function()
-      local keys = vim.api.nvim_replace_termcodes("<leader>e", true, false, true)
-
-      vim.api.nvim_feedkeys(keys, "m", false)
+      vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<leader>fe", true, false, true), "m", false)
     end)
   end,
 })

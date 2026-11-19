@@ -8,7 +8,8 @@
   environment.systemPackages = with pkgs; [
     micro
     neovim
-    antigravity
+    antigravity-ide
+    antigravity-cli
     hoppscotch
     wezterm
     kitty

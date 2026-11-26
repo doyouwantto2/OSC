@@ -358,17 +358,42 @@ return {
   },
 
   {
-    "sudo-tee/opencode.nvim",
-    dependencies = {
-      {
-        "MeanderingProgrammer/render-markdown.nvim",
-        opts = {
-          anti_conceal = { enabled = false },
-          file_types = { "markdown", "opencode_output" },
+    {
+      "sudo-tee/opencode.nvim",
+      dependencies = {
+        {
+          "MeanderingProgrammer/render-markdown.nvim",
+          opts = {
+            anti_conceal = { enabled = false },
+            file_types = { "markdown", "opencode_output" },
+          },
+          ft = { "markdown", "opencode_output" },
         },
-        ft = { "markdown", "opencode_output" },
+      },
+      opts = {},
+      keys = {
+        {
+          "<leader>oi",
+          function()
+            require("opencode").open()
+          end,
+          desc = "OpenCode: Open Chat",
+        },
+        {
+          "<leader>oa",
+          function()
+            require("opencode").ask()
+          end,
+          desc = "OpenCode: Ask",
+        },
+        {
+          "<leader>od",
+          function()
+            require("opencode").review()
+          end,
+          desc = "OpenCode: Review Changes",
+        },
       },
     },
-    opts = {},
   },
 }

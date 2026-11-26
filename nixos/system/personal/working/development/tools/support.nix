@@ -11,6 +11,7 @@
     eza
     hurl
     pstree
+    mermaid-cli
     lazygit
     lazydocker
     sniffnet

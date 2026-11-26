@@ -7,9 +7,9 @@
 {
   environment.systemPackages = with pkgs; [
     micro
+    opencode
+    opencode-desktop
     neovim
-    antigravity-ide
-    antigravity-cli
     hoppscotch
     wezterm
     kitty

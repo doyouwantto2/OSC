@@ -11,13 +11,6 @@ return {
     },
     config = function(_, opts)
       require("transparent").setup(opts)
-
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "AvanteSetup",
-        callback = function()
-          require("transparent").clear_prefix("Avante")
-        end,
-      })
     end,
   },
 

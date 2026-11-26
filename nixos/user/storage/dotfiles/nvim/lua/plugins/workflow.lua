@@ -358,79 +358,29 @@ return {
   },
 
   {
-    "yetone/avante.nvim",
-    event = "VeryLazy",
-    version = false,
-    build = "make",
+    "nickjvandyke/opencode.nvim",
+    -- Defaults to "main", supporting OpenCode v2.
+    -- Uncomment to pull the latest stable release, supporting OpenCode v1.
+    -- version = "*",
+    config = function()
+      ---@type opencode.Opts
+      vim.g.opencode_opts = {
+        -- Your configuration, if any; goto definition on the type for details
+      }
 
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "MunifTanjim/nui.nvim",
-      {
-        "ColinKennedy/mega.cmdparse",
-        dependencies = {
-          "ColinKennedy/mega.logging",
-        },
-      },
-      "folke/snacks.nvim",
-      "nvim-tree/nvim-web-devicons",
-      {
-        "MeanderingProgrammer/render-markdown.nvim",
-        opts = {
-          file_types = { "markdown", "Avante" },
-        },
-        ft = { "markdown", "Avante" },
-      },
-      {
-        "HakonHarnes/img-clip.nvim",
-        event = "VeryLazy",
-        opts = {
-          default = {
-            embed_image_as_base64 = false,
-            prompt_for_file_name = false,
-            drag_and_drop = {
-              insert_mode = true,
-            },
-            use_absolute_path = true,
-          },
-        },
-      },
-    },
-
-    opts = {
-      provider = "ollama",
-
-      providers = {
-        ollama = {
-          endpoint = "http://127.0.0.1:11434",
-          model = "qwen2.5-coder:3b",
-          timeout = 120000,
-          extra_request_body = {
-            options = {
-              num_ctx = 8192,
-              temperature = 0.2,
-            },
-          },
-        },
-      },
-
-      windows = {
-        width = 25,
-        sidebar_header = {
-          align = "center",
-          rounded = true,
-        },
-      },
-
-      behaviour = {
-        auto_suggestions = false,
-        auto_set_keymaps = true,
-        auto_apply_diff_after_generation = false,
-      },
-
-      input = {
-        provider = "snacks",
-      },
-    },
+      -- Recommended/example keymaps
+      vim.keymap.set({ "n", "x" }, "<C-a>", function()
+        require("opencode").ask("@this: ")
+      end, { desc = "Ask OpenCode…" })
+      vim.keymap.set({ "n", "x" }, "<C-x>", function()
+        require("opencode").select()
+      end, { desc = "Select OpenCode…" })
+      vim.keymap.set({ "n", "x" }, "go", function()
+        return require("opencode").operator("@this")
+      end, { desc = "Send range to OpenCode", expr = true })
+      vim.keymap.set({ "n" }, "goo", function()
+        return require("opencode").operator("@this") .. "_"
+      end, { desc = "Send line to OpenCode", expr = true })
+    end,
   },
 }

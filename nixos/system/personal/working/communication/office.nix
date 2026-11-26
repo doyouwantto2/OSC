@@ -7,7 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     libreoffice
-    odoo19
+    odoo18
     evince
     thunderbird
   ];

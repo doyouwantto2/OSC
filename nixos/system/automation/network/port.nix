@@ -17,7 +17,7 @@
   networking.hosts = {
     "127.0.0.1" = [
       "code.homelab"
-      "affine.homelab"
+      "logseq.homelab"
       "penpot.homelab"
     ];
   };

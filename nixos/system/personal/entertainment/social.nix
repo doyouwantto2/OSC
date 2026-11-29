@@ -12,5 +12,6 @@
 
     yt-dlp
     obs-studio
+    mpv
   ];
 }

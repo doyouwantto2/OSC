@@ -13,5 +13,6 @@
     yt-dlp
     obs-studio
     mpv
+    vlc
   ];
 }

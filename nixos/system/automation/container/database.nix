@@ -7,7 +7,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    dbeaver-bin
+    beekeeper-studio
     docker-compose
     mongodb-compass
     surrealist

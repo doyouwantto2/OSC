@@ -371,4 +371,21 @@ return {
     },
     opts = {},
   },
+
+  {
+    "kndndrj/nvim-dbee",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+    },
+    cmd = { "Dbee" },
+    keys = {
+      { "<leader>db", "<cmd>tabnew | Dbee<cr>", desc = "Open Dbee" },
+    },
+    build = function()
+      require("dbee").install()
+    end,
+    config = function()
+      require("dbee").setup()
+    end,
+  },
 }

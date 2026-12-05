@@ -166,6 +166,15 @@ return {
       )
 
       vim.lsp.config(
+        "slint_lsp",
+        base({
+          cmd = { "slint-lsp" },
+          filetypes = { "slint" },
+          root_markers = { ".git" },
+        })
+      )
+
+      vim.lsp.config(
         "texlab",
         base({
           settings = {
@@ -239,6 +248,7 @@ return {
       vim.lsp.enable({
         "lua_ls",
         "glsl_analyzer",
+        "slint_lsp",
         "html",
         "cssls",
         "jsonls",

@@ -21,5 +21,6 @@
     ./qt.nix
     ./markdown.nix
     ./ruby.nix
+    ./slint.nix
   ];
 }

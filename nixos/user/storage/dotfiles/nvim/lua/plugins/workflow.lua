@@ -369,7 +369,11 @@ return {
         ft = { "markdown", "opencode_output" },
       },
     },
-    opts = {},
+    opts = {
+      ui = {
+        window_width = 0.30,
+      },
+    },
   },
 
   {

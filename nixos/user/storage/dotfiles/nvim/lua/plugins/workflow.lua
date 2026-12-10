@@ -219,26 +219,19 @@ return {
 
     keys = {
       {
-        "<leader>o",
+        "<leader>O",
         "<cmd>Outline<CR>",
-        desc = "Outline",
+        desc = "Outline (code structure)",
       },
     },
 
     opts = {
       outline_window = {
         position = "right",
-
         width = 15,
-
-        auto_width = {
-          enabled = false,
-          max_width = 20,
-        },
-
+        auto_width = { enabled = false, max_width = 20 },
         focus_on_open = false,
         auto_close = false,
-
         show_numbers = false,
         show_relative_numbers = false,
         wrap = false,
@@ -253,7 +246,6 @@ return {
 
       guides = {
         enabled = true,
-
         markers = {
           bottom = "└",
           middle = "├",
@@ -263,35 +255,14 @@ return {
 
       symbol_folding = {
         autofold_depth = 1,
-
-        auto_unfold = {
-          hovered = true,
-          only = true,
-        },
-
-        markers = {
-          "",
-          "",
-        },
+        auto_unfold = { hovered = true, only = true },
+        markers = { "", "" },
       },
 
       providers = {
-        priority = {
-          "lsp",
-          "markdown",
-          "norg",
-          "man",
-        },
-
-        lsp = {
-          blacklist_clients = {},
-        },
-
-        markdown = {
-          filetypes = {
-            "markdown",
-          },
-        },
+        priority = { "lsp", "markdown", "norg", "man" },
+        lsp = { blacklist_clients = {} },
+        markdown = { filetypes = { "markdown" } },
       },
     },
   },

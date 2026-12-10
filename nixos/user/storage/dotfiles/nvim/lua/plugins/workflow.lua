@@ -371,7 +371,7 @@ return {
     },
     opts = {
       ui = {
-        window_width = 0.35,
+        window_width = 0.33,
       },
     },
   },

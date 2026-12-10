@@ -6,6 +6,7 @@
     brave
 
     vesktop
+    discordo
     slack
     telegram-desktop
     teams-for-linux

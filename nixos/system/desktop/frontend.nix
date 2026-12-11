@@ -7,7 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     quickshell
-    dms-shell
+    dux-shell
     starship
     papirus-icon-theme
   ];

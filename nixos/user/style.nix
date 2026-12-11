@@ -7,7 +7,7 @@
 }@inputs:
 
 {
-  stylix.enable = true;
+  stylix.enable = false;
   stylix.image = ./storage/wallpapers/GloriousEva.png;
   stylix.polarity = "dark";
   stylix.autoEnable = false;
@@ -36,6 +36,4 @@
     package = pkgs.bibata-cursors;
     size = 22;
   };
-
-  stylix.enableReleaseChecks = false;
 }

@@ -36,4 +36,6 @@
     package = pkgs.bibata-cursors;
     size = 22;
   };
+
+  stylix.enableReleaseChecks = false;
 }

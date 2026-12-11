@@ -7,6 +7,7 @@
 
     vesktop
     slack
+    concord-tui
     telegram-desktop
     teams-for-linux
 

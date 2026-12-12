@@ -5,23 +5,6 @@ local act = wezterm.action
 local bar = wezterm.plugin.require("https://github.com/adriankarlen/bar.wezterm")
 bar.apply_to_config(config)
 
-local workspace_manager = wezterm.plugin.require("https://github.com/ryanmsnyder/workspace-manager.wezterm")
-
-workspace_manager.session_enabled = true
-workspace_manager.session_restore_on_startup = true
-workspace_manager.session_periodic_save_interval = 600
-workspace_manager.session_max_scrollback_lines = 3500
-workspace_manager.zoxide_path = "zoxide"
-
-workspace_manager.colors = {
-	prompt_accent = "#8bd5ca",
-	muted = "#939ab7",
-	workspace_name = "#cad3f5",
-	workspace_name_current = "#8bd5ca",
-	workspace_current_marker = "#8bd5ca",
-	entry_name = "#8aadf4",
-}
-
 config.color_scheme = "rebecca"
 config.window_background_opacity = 0.9
 config.warn_about_missing_glyphs = false
@@ -212,43 +195,6 @@ config.keys = {
 			resize_gap,
 		}),
 	},
-	{
-		mods = "LEADER",
-		key = "w",
-		action = act.ShowLauncherArgs({
-			title = "Workspaces",
-			flags = "FUZZY|WORKSPACES",
-		}),
-	},
-	{
-		mods = "LEADER",
-		key = "n",
-		action = act.PromptInputLine({
-			description = "New workspace name",
-			action = wezterm.action_callback(function(window, pane, line)
-				if line and line:match("%S") then
-					window:perform_action(
-						act.SwitchToWorkspace({
-							name = line,
-						}),
-						pane
-					)
-				end
-			end),
-		}),
-	},
-	{
-		mods = "LEADER",
-		key = ",",
-		action = act.SwitchWorkspaceRelative(-1),
-	},
-	{
-		mods = "LEADER",
-		key = ".",
-		action = act.SwitchWorkspaceRelative(1),
-	},
 }
-
-workspace_manager.apply_to_config(config)
 
 return config

@@ -9,6 +9,9 @@
     # Shells and prompt
     quickshell
     dux-shell
+    noctalia
+    luciole
+    noctalia-greeter
     starship
 
     # Appearance

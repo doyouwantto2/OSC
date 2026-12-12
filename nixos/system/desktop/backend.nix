@@ -6,6 +6,7 @@
 
 {
   programs.niri.enable = true;
+  programs.umbriel.enable = true;
   programs.xwayland.enable = true;
 
   services.power-profiles-daemon.enable = true;

@@ -13,7 +13,6 @@ in
   imports = [
     ./environment/environment.nix
     ./storage/storage.nix
-    ./style.nix
   ];
 
   home.username = currentName;

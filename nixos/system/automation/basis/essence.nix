@@ -16,6 +16,7 @@
   environment.systemPackages = with pkgs; [
     # System and audio
     alsa-lib
+    libinput
     udev
     playerctl
     pulseaudio

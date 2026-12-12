@@ -1,58 +1,32 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
 
+let
+  dotfiles = "${config.home.homeDirectory}/Projects/OSC/nixos/user/storage/dotfiles";
+
+  mkDotfile =
+    subpath:
+    lib.mkForce {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${subpath}";
+      force = true;
+    };
+in
 {
   home.file = {
-    "${config.xdg.configHome}/nvim" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/nvim;
-    };
-
-    "${config.xdg.configHome}/cava" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/cava;
-    };
-
-    "${config.xdg.configHome}/wezterm" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/wezterm;
-    };
-
-    "${config.xdg.configHome}/rofi" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/rofi;
-    };
-
-    "${config.xdg.configHome}/swappy" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/swappy;
-    };
-
-    "${config.xdg.configHome}/hypr" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/hypr;
-    };
-
-    "${config.xdg.configHome}/starship.toml" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/starship.toml;
-    };
-
-    "${config.xdg.configHome}/yazi" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/yazi;
-    };
-
-    "${config.xdg.configHome}/fastfetch" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/fastfetch;
-    };
-
-    "${config.xdg.configHome}/zathura" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/zathura;
-    };
-
-    "${config.xdg.configHome}/niri" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/niri;
-    };
-
-    ".face" = lib.mkForce {
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.face;
-    };
+    "${config.xdg.configHome}/nvim" = mkDotfile "nvim";
+    "${config.xdg.configHome}/cava" = mkDotfile "cava";
+    "${config.xdg.configHome}/wezterm" = mkDotfile "wezterm";
+    "${config.xdg.configHome}/rofi" = mkDotfile "rofi";
+    "${config.xdg.configHome}/swappy" = mkDotfile "swappy";
+    "${config.xdg.configHome}/hypr" = mkDotfile "hypr";
+    "${config.xdg.configHome}/yazi" = mkDotfile "yazi";
+    "${config.xdg.configHome}/fastfetch" = mkDotfile "fastfetch";
+    "${config.xdg.configHome}/zathura" = mkDotfile "zathura";
+    "${config.xdg.configHome}/niri" = mkDotfile "niri";
+    "${config.xdg.configHome}/starship.toml" = mkDotfile "starship.toml";
+    ".face" = mkDotfile ".face";
   };
 }

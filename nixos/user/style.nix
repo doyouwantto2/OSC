@@ -7,7 +7,7 @@
 }@inputs:
 
 {
-  stylix.enable = false;
+  stylix.enable = true;
   stylix.image = ./storage/wallpapers/GloriousEva.png;
   stylix.polarity = "dark";
   stylix.autoEnable = false;

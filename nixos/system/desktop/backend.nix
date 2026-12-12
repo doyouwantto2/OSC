@@ -12,9 +12,12 @@
   services.upower.enable = true;
 
   environment.systemPackages = with pkgs; [
+    # Desktop utilities
     cava
     wl-clipboard
     wl-screenrec
+
+    # System information
     fastfetch
   ];
 }

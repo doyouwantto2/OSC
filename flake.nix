@@ -1,5 +1,5 @@
 {
-  description = "A clean, basic flake configuration for NixOS and Home Manager.";
+  description = "A modular NixOS configuration.";
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -8,18 +8,8 @@
 
     stable.url = "github:NixOS/nixpkgs/nixos-25.11";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     fenix = {
       url = "github:nix-community/fenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    stylix = {
-      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -39,7 +29,6 @@
 
       imports = [
         ./setup/system.nix
-        ./setup/user.nix
       ];
     };
 }

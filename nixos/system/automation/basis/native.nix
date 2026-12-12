@@ -10,29 +10,29 @@
   services.logind.settings.Login.HandleLidSwitch = "ignore";
   services.dbus.enable = true;
 
-  # Boot animations
+  programs.fish = {
+    enable = true;
+    generateCompletions = true;
+  };
+
   boot = {
     plymouth = {
       enable = true;
       theme = "hud_3";
       themePackages = with pkgs; [
-        # By default we would install all themes
         (adi1090x-plymouth-themes.override {
           selected_themes = [ "hud_3" ];
         })
       ];
     };
 
-    # Enable "Silent boot"
     consoleLogLevel = 3;
     kernelParams = [
       "quiet"
       "udev.log_level=3"
       "systemd.show_status=auto"
     ];
-    # Hide the OS choice for bootloaders.
-    # It's still possible to open the bootloader list by pressing any key
-    # It will just not appear on screen unless a key is pressed
+    # Hide the boot menu; it remains available by pressing a key.
     loader.timeout = 0;
 
   };
@@ -94,6 +94,7 @@
   '';
 
   environment.sessionVariables = {
+    EDITOR = "nvim";
     OPENSSL_DIR = "${pkgs.openssl.dev}";
     OPENSSL_LIB_DIR = "${pkgs.openssl.out}/lib";
     OPENSSL_INCLUDE_DIR = "${pkgs.openssl.dev}/include";

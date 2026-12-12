@@ -2,10 +2,13 @@
 
 {
   environment.systemPackages = with pkgs; [
+    # Drawing, modeling, and diagrams
     krita
     blender
-    figlet
     drawio
     penpot-desktop
+
+    # Text art
+    figlet
   ];
 }

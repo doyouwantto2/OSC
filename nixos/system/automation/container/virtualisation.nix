@@ -28,8 +28,10 @@
   virtualisation.oci-containers.backend = "podman";
 
   environment.systemPackages = with pkgs; [
+    docker
+    docker-compose
     podman-compose
-    buildah   
+    buildah
   ];
 
   virtualisation.virtualbox.host.enable = true;

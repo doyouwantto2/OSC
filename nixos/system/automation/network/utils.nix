@@ -6,10 +6,8 @@
 }:
 
 {
-  # Basic network configuration
   networking.networkmanager.enable = true;
 
-  # Network utilities
   environment.systemPackages = with pkgs; [
     nmap
     tshark
@@ -17,13 +15,10 @@
     iperf3
     proton-vpn
     netdiscover
-    rancher
   ];
 
-  # Network monitoring and debugging tools
   programs.mtr.enable = true;
 
-  # Optional: Enable specific network services for development
   services.avahi.enable = lib.mkForce false;
   services.openssh.enable = lib.mkDefault true;
 }

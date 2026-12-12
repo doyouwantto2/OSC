@@ -13,13 +13,6 @@
     stern
     minikube
     kind
+    rancher
   ];
-
-  # Optional: Enable local Kubernetes cluster (commented by default)
-  # Uncomment when you need a full local cluster
-  # services.kubernetes = {
-  #   roles = [ "master" "node" ];
-  #   masterAddress = "localhost";
-  #   clusterCidr = "10.244.0.0/16";
-  # };
 }

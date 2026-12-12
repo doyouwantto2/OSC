@@ -6,33 +6,40 @@
 
 {
   environment.systemPackages = with pkgs; [
+    # Version control
     git
     git-lfs
-    eza
-    hurl
-    pstree
-    mermaid-cli
     lazygit
+
+    # Containers and networking
     lazydocker
     sniffnet
+    hurl
     live-server
+    mmdbctl
+    wget
+    httpie
+
+    # Documents and images
+    mermaid-cli
     imagemagick
     ghostscript
+    tectonic
+
+    # Shell, files, and system inspection
+    eza
+    pstree
     tree
     fzf
     ripgrep
     fd
-    mmdbctl
-    wget
-    tectonic
-    tree-sitter
     direnv
     zoxide
     yazi
     btop
     unzip
     zip
-    httpie
     jq
+    tree-sitter
   ];
 }

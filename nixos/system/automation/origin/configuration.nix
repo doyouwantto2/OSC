@@ -29,7 +29,17 @@
 
   services.xserver.enable = true;
 
-  services.displayManager.gdm.enable = true;
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "us";
+    };
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
+    };
+  };
   services.displayManager.sddm.autoNumlock = true;
   services.desktopManager.gnome.enable = true;
 

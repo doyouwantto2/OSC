@@ -34,6 +34,7 @@
     ripgrep
     fd
     direnv
+    nix-direnv
     zoxide
     yazi
     btop

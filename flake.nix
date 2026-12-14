@@ -17,18 +17,66 @@
   outputs =
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-      ];
+      flake =
+        let
+          currentName = "emiya2467";
+          currentSystem = "x86_64-linux";
 
-      perSystem =
-        { system, pkgs, ... }:
+          supportedSystems = [
+            "x86_64-linux"
+            "aarch64-linux"
+          ];
+
+          graphics = {
+            x86_64-linux = {
+              enable32Bit = true;
+            };
+            aarch64-linux = {
+              enable32Bit = false;
+            };
+          };
+
+          mkNixosConfig =
+            system:
+            inputs.nixpkgs.lib.nixosSystem {
+              inherit system;
+
+              modules = [
+                ./nixos/automation/automation.nix
+                ./nixos/desktop/desktop.nix
+                ./nixos/personal/personal.nix
+
+                ({ pkgs, ... }: {
+                  nixpkgs.config.allowUnfree = true;
+                  nixpkgs.hostPlatform = system;
+
+                  hardware.graphics = graphics.${system} // {
+                    enable32Bit = pkgs.lib.mkForce (graphics.${system}.enable32Bit or false);
+                  };
+                })
+              ];
+
+              specialArgs = {
+                inherit inputs;
+                user = {
+                  name = currentName;
+                  inherit system;
+                };
+                rustPkgs = inputs.fenix.packages.${system}.latest;
+              };
+            };
+        in
         {
+          nixosConfigurations =
+            builtins.listToAttrs (
+              map (system: {
+                name = "nixos-${system}";
+                value = mkNixosConfig system;
+              }) supportedSystems
+            )
+            // {
+              nixos = mkNixosConfig currentSystem;
+            };
         };
-
-      imports = [
-        ./setup/system.nix
-      ];
     };
 }

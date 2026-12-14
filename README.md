@@ -2,9 +2,22 @@
 
 A modular and reusable configuration for [NixOS](https://nixos.org/), designed to manage the operating system and user environment declaratively.
 
-The project separates **machine-specific configuration**, **system configuration**, **user dotfiles**, and **shared setup** into independent layers.
+The project separates **system configuration** (in `nixos/`) from **user dotfiles** (in `storage/`), with images kept in `assets/`.
 
 The main goal is to make the configuration easier to maintain, reuse, extend, and migrate between machines.
+
+# Repository Layout
+
+```text
+.
+├── assets/    # screenshots and other images used by this README
+├── nixos/     # NixOS modules
+└── storage/   # single Stow package that maps directly to $HOME
+```
+
+`flake.nix` defines the inputs and `nixosConfigurations`; everything under
+`nixos/` is a NixOS module. `storage/` is activated with `stow .` from that
+directory.
 
 # Design Principles
 

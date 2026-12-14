@@ -37,8 +37,8 @@
   virtualisation.virtualbox.host.enable = true;
   users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
   users.users.${user.name}.extraGroups = [
-    "podman" 
-    "render" 
+    "podman"
+    "render"
     "libvirtd"
   ];
 }

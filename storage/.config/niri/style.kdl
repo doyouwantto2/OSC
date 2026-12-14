@@ -1,7 +1,7 @@
 // Custom Niri styling, included after the DMS-generated files.
 
 layout {
-    gaps 12
+    gaps 8
 
     border {
         width 2

@@ -15,6 +15,7 @@
     # Desktop utilities
     cava
     wl-clipboard
+    wl-mirror
     wl-screenrec
 
     # System information

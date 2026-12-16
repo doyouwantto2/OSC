@@ -120,9 +120,9 @@ layout {
     // Đặt 'top' bằng chiều cao thanh bar của bạn.
     // Điều chỉnh số 40 nếu thanh bar của bạn có chiều cao khác.
     struts {
-        top -5
-        left -5
-        right -5
+        top -1
+        left -3
+        right -3
     }
 }
 layer-rule {

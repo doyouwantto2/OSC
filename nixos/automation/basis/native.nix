@@ -3,6 +3,7 @@
   config,
   pkgs,
   lib,
+  rustPkgs,
   ...
 }:
 
@@ -32,7 +33,6 @@
       "udev.log_level=3"
       "systemd.show_status=auto"
     ];
-    # Hide the boot menu; it remains available by pressing a key.
     loader.timeout = 0;
 
   };
@@ -100,5 +100,6 @@
     OPENSSL_LIB_DIR = "${pkgs.openssl.out}/lib";
     OPENSSL_INCLUDE_DIR = "${pkgs.openssl.dev}/include";
     PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+    RUST_SRC_PATH = "${rustPkgs.rust-src}/lib/rustlib/src/rust/library";
   };
 }

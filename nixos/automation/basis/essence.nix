@@ -6,10 +6,6 @@
 }:
 
 {
-  programs.gamescope = {
-    enable = true;
-    enableWsi = true;
-  };
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     gcc.cc.lib

@@ -62,7 +62,7 @@
                   name = currentName;
                   inherit system;
                 };
-                rustPkgs = inputs.fenix.packages.${system}.latest;
+                rustPkgs = inputs.fenix.packages.${system}.complete;
               };
             };
         in

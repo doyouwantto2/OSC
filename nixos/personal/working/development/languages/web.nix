@@ -9,8 +9,8 @@
     nodejs
     bun
     deno
+    burpsuite
     prettier
-    netlify-cli
     typescript
     tslib
     typescript-language-server

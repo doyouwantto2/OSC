@@ -290,7 +290,7 @@ return {
       workspaces = {
         {
           name = "Plans",
-          path = "~/Documents/Notes/Plans/",
+          path = "~/Documents/Notes",
         },
       },
     },
